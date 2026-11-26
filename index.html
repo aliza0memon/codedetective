@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Detective · Two-Pass Semantic Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <span class="logo">🕵️</span>
+            <div>
+                <h1>CODE DETECTIVE</h1>
+                <p class="subtitle">Two-Pass Semantic Analyzer</p>
+            </div>
+        </div>
+        <p class="tagline">Binding Resolution &amp; Forward Reference Detection</p>
+    </header>
+
+    <main class="container">
+
+        <!-- EXAMPLE BUTTONS -->
+        <section class="card examples">
+            <span class="label">Load an example</span>
+            <div class="example-buttons">
+                <button class="btn btn-ghost" data-example="forward">Forward Reference</button>
+                <button class="btn btn-ghost" data-example="unresolved">Unresolved Reference</button>
+                <button class="btn btn-ghost" data-example="header">C Header Example</button>
+                <button class="btn btn-ghost" data-example="java">Java Interface Example</button>
+            </div>
+        </section>
+
+        <!-- SOURCE CODE EDITOR -->
+        <section class="card">
+            <div class="card-head">
+                <span class="label">Source Code</span>
+                <span class="hint">Paste or edit code. Line numbers are shown on the left.</span>
+            </div>
+            <div class="editor">
+                <div class="line-numbers" id="lineNumbers" aria-hidden="true"></div>
+                <textarea id="codeInput" spellcheck="false" wrap="off" aria-label="Source code input">int main() {
+
+    processPayment();
+
+}
+
+int processPayment() {
+
+    return 1;
+
+}</textarea>
+            </div>
+            <div class="actions">
+                <button id="analyzeBtn" class="btn btn-primary">🔍 Analyze Code</button>
+            </div>
+        </section>
+
+        <!-- PASS 1 -->
+        <section class="card">
+            <div class="card-head">
+                <span class="step-badge">PASS 1</span>
+                <h2>Declaration Collection</h2>
+            </div>
+            <p class="desc">Scan every line and record each declaration in the Symbol Table.</p>
+            <div id="pass1Output" class="cards-row">
+                <p class="empty">Click <strong>Analyze Code</strong> to start.</p>
+            </div>
+        </section>
+
+        <!-- SYMBOL TABLE -->
+        <section class="card">
+            <div class="card-head">
+                <span class="label">Symbol Table</span>
+                <span class="hint">The compiler's register of names</span>
+            </div>
+            <div class="table-wrap">
+                <table class="symbol-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Kind</th>
+                            <th>Line</th>
+                            <th>Status</th>
+                            <th>Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody id="symbolBody">
+                        <tr><td colspan="5" class="empty">Empty. Run Pass 1 to fill it.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PASS 2 -->
+        <section class="card">
+            <div class="card-head">
+                <span class="step-badge">PASS 2</span>
+                <h2>Reference Resolution</h2>
+            </div>
+            <p class="desc">Check every call against the Symbol Table. Also check that each <code>implements</code> class provides every interface method.</p>
+            <div id="pass2Output" class="flow-list">
+                <p class="empty">Waiting for Pass 1 to finish.</p>
+            </div>
+        </section>
+
+        <!-- FINAL RESULT -->
+        <section id="finalCard" class="card final-card">
+            <span class="label">Final Result</span>
+            <div id="finalOutput" class="final-idle">
+                <p>No analysis yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Educational two-pass analyzer for a Compiler Construction case study. Not a full C or Java compiler.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

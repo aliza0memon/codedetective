@@ -1,0 +1,491 @@
+/* ============================================================
+   CODE DETECTIVE · style.css
+   Dark developer-tool theme
+   ============================================================ */
+
+/* ---------- Theme variables ---------- */
+:root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --card-border: #2a2f3d;
+    --text: #e6e8ee;
+    --muted: #8b93a7;
+    --accent: #7c8cff;
+    --blue: #3b82f6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --radius: 12px;
+    --mono: Consolas, "Courier New", monospace;
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+code {
+    font-family: var(--mono);
+    background: #242836;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+/* ---------- Header ---------- */
+.header {
+    padding: 28px 40px 20px;
+    border-bottom: 1px solid var(--card-border);
+    background: linear-gradient(135deg, #151826 0%, #0f1117 100%);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    font-size: 40px;
+}
+
+.header h1 {
+    font-size: 26px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.subtitle {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.tagline {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* ---------- Layout ---------- */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    animation: fadeIn 0.4s ease both;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.card-head h2 {
+    font-size: 17px;
+}
+
+.label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #0b0d14;
+    box-shadow: 0 4px 14px rgba(124, 140, 255, 0.25);
+}
+
+.btn-primary:hover {
+    background: #939fff;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--card-border);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.examples {
+    padding: 14px 18px;
+}
+
+.example-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* ---------- Code editor ---------- */
+.editor {
+    display: flex;
+    background: #0b0d14;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    overflow: hidden;
+    height: 280px;
+}
+
+.line-numbers {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4b5263;
+    background: #0e1018;
+    padding: 12px 10px;
+    text-align: right;
+    user-select: none;
+    min-width: 46px;
+    overflow: hidden;
+    white-space: pre;
+}
+
+#codeInput {
+    flex: 1;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d6dae6;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 12px 14px;
+    resize: none;
+    white-space: pre;
+    overflow: auto;
+    tab-size: 4;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+/* ---------- Pass 1 cards ---------- */
+.step-badge {
+    background: rgba(124, 140, 255, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(124, 140, 255, 0.4);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.decl-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #12151f;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 14px;
+    animation: slideIn 0.35s ease both;
+}
+
+.decl-card .tick {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.decl-card .kind {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ---------- Symbol table ---------- */
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+}
+
+.symbol-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.symbol-table th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    background: #14171f;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.symbol-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #222632;
+    font-family: var(--mono);
+}
+
+.symbol-table tbody tr {
+    animation: fadeIn 0.35s ease both;
+}
+
+.symbol-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.symbol-table tbody tr:hover {
+    background: #202430;
+}
+
+.badge {
+    display: inline-block;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.badge-declared {
+    background: rgba(59, 130, 246, 0.15);
+    color: #7fb0ff;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+.badge-defined {
+    background: rgba(34, 197, 94, 0.15);
+    color: #6ee7a0;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+/* ---------- Pass 2 flow ---------- */
+.flow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.flow-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #12151f;
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: var(--mono);
+    font-size: 14px;
+    animation: slideIn 0.35s ease both;
+}
+
+.flow-row.resolved {
+    border-left-color: var(--green);
+}
+
+.flow-row.unresolved {
+    border-left-color: var(--red);
+}
+
+.flow-row.info {
+    border-left-color: var(--blue);
+}
+
+.flow-name {
+    font-weight: 700;
+    color: #cfd6ff;
+}
+
+.flow-arrow {
+    color: var(--muted);
+}
+
+.flow-target {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.flow-result {
+    margin-left: auto;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.flow-row.resolved .flow-result {
+    color: var(--green);
+}
+
+.flow-row.unresolved .flow-result {
+    color: var(--red);
+}
+
+.flow-row.info .flow-result {
+    color: #7fb0ff;
+}
+
+.flow-note {
+    width: 100%;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---------- Final result ---------- */
+.final-idle p {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.final-banner {
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 10px;
+    animation: fadeIn 0.5s ease both;
+}
+
+.final-banner h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.final-banner p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.final-success {
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    color: #86efac;
+}
+
+.final-error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+}
+
+.final-error ul {
+    margin-top: 8px;
+    padding-left: 20px;
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px;
+    border-top: 1px solid var(--card-border);
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .header {
+        padding: 22px 20px 16px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .editor {
+        height: 240px;
+    }
+
+    .flow-result {
+        margin-left: 0;
+    }
+}
